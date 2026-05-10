@@ -26,7 +26,7 @@ export const useAuthStore = create<AuthState>()(
       }),
 
       logout: () => {
-        localStorage.removeItem('vitrina_token'); 
+        localStorage.removeItem('mi_llave_secreta'); 
         set({ user: null, token: null, isAuthenticated: false });
       }
     }),
@@ -35,3 +35,5 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
+
+export default useAuthStore;
