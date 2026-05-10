@@ -1,47 +1,49 @@
-import apiProducts from "../../../api/api";
+import { useEffect, useState } from "react";
+import { getAllProducts, type Product } from "../services/CatalogService";
 
-export interface Product {
-    id: string;
-    name: string;
-    description: string;
-    price: number;
-    imagePath: string;
-    userId: string;
-}
+export function CatalogPage(){
+    const [products, setproducts] = useState<Product[]>([]);
+    const [isLoading, setisLoading] = useState(true);
 
-export interface GetAllProductsResponse {
-    products: Product[];
-    totalpages: number;
-    totalElements: number;
-    currentPage: number;
-    pageSize: number;
-    isFirst: boolean;
-    isLast: boolean;
-}
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await getAllProducts(0, 10);
 
-export async function getAllProducts(page: number, size: number) : Promise<GetAllProductsResponse> {
-    try {
-        const response = await apiProducts.get('/products', {
-            params: {
-                page,
-                size
+                setproducts(response.products);
+
+                console.log("Productos cargados:", response.products);
+                
+            } catch (error) {
+                console.log("Error al cargar en esta pagina: ", error);
+                
+            } finally {
+                setisLoading(false);
             }
-        });
-
-        const data = response.data;
-
-        return {
-            products: data.content ?? [],
-            totalpages: data.totalPages ?? 0,
-            totalElements : data.totalElements ?? 0,
-            currentPage: data.number ?? page,
-            pageSize: data.size ?? size,
-            isFirst: data.first ?? true,
-            isLast: data.last ?? true,
-        };
-    } catch (error) {
-        console.log("Error al obtener los productos", error);
-        throw error;
-        
+        }
+        fetchProducts();
+    }, [])
+    if (isLoading) {
+        return <h1>Cargando Productos...</h1>
     }
+    return (
+        <main>
+            <h1>Catálogo de Productos</h1>
+
+            {products.length === 0 ?(
+                <p>No hay productos disponibles</p>
+            ) : (
+                <section>
+                    {products.map((product) => (
+                        <article key={product.id}>
+                            <h2>{product.name}</h2>
+                            <h2>{product.description}</h2>
+                            <h2>{product.price}</h2>
+                        </article>
+                    ))}
+                </section>
+            )}
+        </main>
+    )
 }
+export default CatalogPage;
