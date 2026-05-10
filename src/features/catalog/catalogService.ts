@@ -21,7 +21,7 @@ export async function getAllProducts(page: number, size: number) {
 
         }
     } catch (error) {
-        console.log("Error al obtener los productos" + error);
+        console.log("Error al obtener los productos" , error);
 
         throw error;
         
