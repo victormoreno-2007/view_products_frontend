@@ -46,7 +46,7 @@ const LoginForm = () => {
 
             setAuth(user, token);
 
-            navigate("/dashboard");
+            navigate("/my-products");
 
         } catch (error) {
             console.log("Credenciales Incorrectas o error de red", error)
