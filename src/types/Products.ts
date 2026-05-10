@@ -3,6 +3,6 @@ export interface Product {
     name: string;
     description: string;
     price:number;
-    imagepath:string;
+    imagePath:string;
     userId:string;
 }

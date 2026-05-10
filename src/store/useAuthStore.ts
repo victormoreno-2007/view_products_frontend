@@ -19,11 +19,14 @@ export const useAuthStore = create<AuthState>()(
       token: null,
       isAuthenticated: false,
 
-      setAuth: (user, token) => set({
+      setAuth: (user, token) => { 
+        localStorage.setItem('mi_llave_secreta', token)
+        set({
         user: user,
         token: token,
         isAuthenticated: true
-      }),
+      })
+    },
 
       logout: () => {
         localStorage.removeItem('mi_llave_secreta'); 

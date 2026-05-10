@@ -1,13 +1,6 @@
 import apiProducts from "../../../api/api";
+import type { Product } from "../../../types/Products";
 
-export interface Product {
-    id: string;
-    name: string;
-    description: string;
-    price: number;
-    imagePath: string;
-    userId: string;
-}
 
 export interface GetAllProductsResponse {
     products: Product[];

@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import { getAllProducts, type Product } from "../services/CatalogService";
+import { getAllProducts } from "../services/CatalogService";
+import { ProductCard } from "../../../components/cards/ProductCard";
+import type { Product } from "../../../types/Products";
 
 export function CatalogPage(){
-    const [products, setproducts] = useState<Product[]>([]);
-    const [isLoading, setisLoading] = useState(true);
+    const [products, setProducts] = useState<Product[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
                 const response = await getAllProducts(0, 10);
 
-                setproducts(response.products);
+                setProducts(response.products);
 
                 console.log("Productos cargados:", response.products);
                 
@@ -18,7 +20,7 @@ export function CatalogPage(){
                 console.log("Error al cargar en esta pagina: ", error);
                 
             } finally {
-                setisLoading(false);
+                setIsLoading(false);
             }
         }
         fetchProducts();
@@ -34,12 +36,11 @@ export function CatalogPage(){
                 <p>No hay productos disponibles</p>
             ) : (
                 <section>
-                    {products.map((product) => (
-                        <article key={product.id}>
-                            <h2>{product.name}</h2>
-                            <h2>{product.description}</h2>
-                            <h2>{product.price}</h2>
-                        </article>
+                    {products.map((currentproducto) => (
+                        <ProductCard 
+                        key={currentproducto.id}
+                        product={currentproducto}
+                        />
                     ))}
                 </section>
             )}
