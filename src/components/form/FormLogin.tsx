@@ -27,12 +27,12 @@ const LoginForm = () => {
         event.preventDefault();
 
         try {
-            const respose = await loginUser({
+            const response = await loginUser({
                 email,
                 password
             });
 
-            const token = respose.token;
+            const token = response.token;
 
             const decoded = jwtDecode<DecodedToken>(token);
 
