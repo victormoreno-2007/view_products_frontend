@@ -33,7 +33,7 @@ export function Navbar() {
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
                 <Link 
-                    to='/catalog' 
+                    to='/my-products' 
                     className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-[#E4E4DB] shadow-[0_10px_26px_rgba(44,170,255,0.10)] transition duration-300 hover:-translate-y-0.5 hover:border-[#2CAAFF]/40 hover:bg-[#2CAAFF]/10 hover:text-white hover:shadow-[0_14px_34px_rgba(44,170,255,0.18)] focus:outline-none focus:ring-4 focus:ring-[#2CAAFF]/15"
                 >
                     Catálogo

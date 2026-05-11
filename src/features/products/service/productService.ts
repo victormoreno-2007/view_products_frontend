@@ -9,6 +9,13 @@ export interface Product {
     userId: string;
 }
 
+export interface ProductCreateDTO {
+    name:string;
+    description:string;
+    price:number;
+    image:File;
+}
+
 export async function getMyProducts(): Promise<Product[]> {
     try {
         const response =  await apiProducts.get<Product[]>('/products/my-products');
@@ -21,4 +28,25 @@ export async function getMyProducts(): Promise<Product[]> {
         console.log('Error al cargar los productos', error);
         throw error;
     }
+}
+
+export async function createProduct(product:ProductCreateDTO) {
+    try {
+        const formData = new FormData();
+
+        formData.append('name', product.name);
+        formData.append('description', product.description);
+        formData.append('price', product.price.toString());
+        formData.append('image', product.image);
+
+        const response = await apiProducts.post<Product>('/products', formData);
+
+        return response.data;
+
+
+    } catch (error) {
+        console.error("Error al crear el producto", error);
+        throw error;
+    }
+    
 }

@@ -3,8 +3,9 @@ import LoginForm from './components/form/FormLogin';
 import ProtectedRoute from './components/route/ProtectedRoute';
 import CatalogPage from './features/catalog/pages/CatalogPage';
 import UserStorePage from './features/catalog/pages/UserStorePage';
-import DashboardPage from './pages/DashboardPage';
 import { MainLayout } from './layouts/MainLayout';
+import DashboardPage from './features/products/pages/DashboardPage';
+import { CreateProductFormStructure } from './features/products/pages/CreateProductPage';
 
 
 function App() {
@@ -21,6 +22,15 @@ function App() {
               <LoginForm />
             </section>
           } 
+        />
+
+        <Route
+          path="/create-product"
+          element={
+            <ProtectedRoute>
+              <CreateProductFormStructure />
+            </ProtectedRoute>
+          }
         />
         
         <Route
