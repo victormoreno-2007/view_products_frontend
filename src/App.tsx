@@ -13,7 +13,15 @@ function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<CatalogPage />} />
         <Route path="/store/:userId" element={<UserStorePage />} />
-        <Route path="/login" element={<LoginForm />} />
+
+        <Route 
+          path="/login" 
+          element={
+            <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+              <LoginForm />
+            </section>
+          } 
+        />
         
         <Route
           path="/my-products"
@@ -23,11 +31,9 @@ function App() {
             </ProtectedRoute>
           }
         />
-        
-        
       </Route>
     </Routes>
   );
 }
-export default App;
 
+export default App;
