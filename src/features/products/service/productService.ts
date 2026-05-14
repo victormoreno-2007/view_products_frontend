@@ -50,3 +50,15 @@ export async function createProduct(product:ProductCreateDTO) {
     }
     
 }
+
+export async function deleteProduct(id:string): Promise<void> {
+    try {
+        await apiProducts.delete(`/products/${id}`);
+        console.log('Producto eliminado');
+        
+    } catch (error) {
+        console.log('Error al eliminar el producto');
+        throw error;
+        
+    }
+}

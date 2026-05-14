@@ -1,12 +1,45 @@
 import { useEffect, useState } from "react";
-import { getMyProducts } from "../../products/service/productService";
+import { deleteProduct, getMyProducts } from "../../products/service/productService";
 import type { Product } from "../../../types/Products";
 import { ProductCard } from "../../../components/cards/ProductCard";
 import { Link } from "react-router-dom";
+import { DeleteProductModal } from "../../../components/modals/DeleteProductModal";
 
 export function MyProductspage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [productToDelete, setProductToDelete] = useState<Product | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    const openDeleteModal = (product: Product) => {
+        setProductToDelete(product);
+    };
+
+    const closeDeleteModal = () => {
+        if (isDeleting) return;
+        setProductToDelete(null);
+    };
+
+    const handleConfirmDelete = async () => {
+        if (!productToDelete) return;
+
+        try {
+            setIsDeleting(true);
+
+            await deleteProduct(productToDelete.id);
+
+            setProducts((currentProducts) =>
+                currentProducts.filter((product) => product.id !== productToDelete.id)
+            );
+
+            setProductToDelete(null);
+        } catch (error) {
+            console.log("Error al eliminar el producto", error);
+            alert("No se pudo eliminar el producto");
+        } finally {
+            setIsDeleting(false);
+        }
+    };
 
     useEffect(() => {
         const fetchMyProducts = async () => {
@@ -15,10 +48,10 @@ export function MyProductspage() {
 
                 setProducts(myProducts);
 
-                console.log('Productos ', myProducts);
+                console.log("Productos ", myProducts);
 
             } catch (error) {
-                console.log('Error al cargas los productos');
+                console.log("Error al cargas los productos");
 
             } finally {
                 setIsLoading(false);
@@ -32,7 +65,7 @@ export function MyProductspage() {
             <h1 className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[#07071A] px-6 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl">
                 cargando tus products...
             </h1>
-        )
+        );
     }
 
     return (
@@ -80,17 +113,25 @@ export function MyProductspage() {
                     </div>
                 </section>
             ) : (
-                <section className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-                    {products.map((product) => (
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                        />
-                    ))}
-                </section>
+                <section className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                {products.map((product) => (
+                    <ProductCard
+                        key={product.id}
+                        product={product}
+                        onDelete={openDeleteModal}
+                    />
+                ))}
+            </section>
             )}
+
+            <DeleteProductModal
+                product={productToDelete}
+                isDeleting={isDeleting}
+                onClose={closeDeleteModal}
+                onConfirm={handleConfirmDelete}
+            />
         </main>
-    )
+    );
 }
 
 export default MyProductspage;

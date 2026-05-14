@@ -24,7 +24,7 @@ export function Navbar() {
         <nav className="sticky top-0 z-50 flex flex-col items-center justify-between gap-4 border-b border-white/10 bg-[#07071A]/95 px-5 py-4 shadow-[0_10px_35px_rgba(0,0,135,0.22)] backdrop-blur-xl sm:flex-row sm:px-6 lg:px-10">
             <div>
                 <Link 
-                    to='/'  
+                    to='/my-products'  
                     className="text-xl font-black tracking-tight text-white transition duration-300 hover:text-[#2CAAFF]"
                 >
                     Mis Productos
