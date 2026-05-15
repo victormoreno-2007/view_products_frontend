@@ -6,6 +6,7 @@ import UserStorePage from './features/catalog/pages/UserStorePage';
 import { MainLayout } from './layouts/MainLayout';
 import DashboardPage from './features/products/pages/DashboardPage';
 import { CreateProductFormStructure } from './features/products/pages/CreateProductPage';
+import FormRegister from './components/form/FormRegister';
 
 
 function App() {
@@ -20,6 +21,15 @@ function App() {
           element={
             <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
               <LoginForm />
+            </section>
+          } 
+        />
+
+        <Route 
+          path="/register" 
+          element={
+            <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[radial-gradient(circle_at_top_right,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_left,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+              <FormRegister />
             </section>
           } 
         />
