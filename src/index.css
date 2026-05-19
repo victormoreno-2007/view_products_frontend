@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+body {
+  background-color: #070B14;
+  background-image: radial-gradient(circle at top, #151F32 0%, #070B14 100%);
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+}

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createProduct } from "../service/productService";
 
-export function CreateProductFormStructure(){
+export function CreateProductFormStructure() {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [price, setPrice] = useState("");
@@ -15,7 +15,6 @@ export function CreateProductFormStructure(){
         if (files && files.length > 0) {
             setImage(files[0]);
         }
-        
     };
 
     const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -30,9 +29,10 @@ export function CreateProductFormStructure(){
             await createProduct({
                 name,
                 description,
-                price: Number(price), 
-                image
+                price: Number(price),
+                image,
             });
+
             navigate("/my-products");
         } catch (error) {
             console.error("Error al crear el producto:", error);
@@ -40,107 +40,128 @@ export function CreateProductFormStructure(){
     };
 
     return (
-        <main className="min-h-[calc(100dvh-76px)] overflow-x-hidden bg-[radial-gradient(circle_at_top_right,_rgba(94,58,226,0.20),_transparent_34%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10 text-white sm:px-8 lg:px-12">
-            <section className="mx-auto grid w-full max-w-3xl gap-8">
-                <header className="text-center">
-                    <span className="inline-flex rounded-full border border-[#2CAAFF]/25 bg-[#2CAAFF]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#BFEAFF] shadow-[0_10px_26px_rgba(44,170,255,0.10)]">
-                        Nuevo producto
-                    </span>
+        <main className="min-h-[calc(100vh-80px)] bg-transparent pb-16 text-white selection:bg-cyan-500/30">
+            <header className="relative w-full overflow-hidden border-b border-white/5 bg-transparent px-5 py-20 text-center sm:px-8 lg:px-12">
+                <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-full max-w-4xl -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
+                <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-[120px]" />
+                <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }} />
 
-                    <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
-                        Crear producto
+                <div className="relative mx-auto max-w-4xl">
+                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-1.5 backdrop-blur-md">
+                        <span className="flex h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
+                        <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
+                            Nuevo Producto
+                        </span>
+                    </div>
+
+                    <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+                        Crear <br className="hidden sm:block" />
+                        <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+                            Producto
+                        </span>
                     </h1>
 
-                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-[#A0AEC0] sm:text-base">
-                        Agrega la información principal de tu producto para publicarlo dentro de tu vitrina.
+                    <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+                        Añade la información de tu producto para publicarlo y comenzar a vender.
                     </p>
-                </header>
+                </div>
+            </header>
 
-                <form 
+            <section className="mx-auto w-full max-w-3xl px-5 pt-16 sm:px-8 lg:px-12">
+                <form
                     onSubmit={handleSubmit}
-                    className="mx-auto w-full rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30)] backdrop-blur-xl sm:p-8"
+                    className="relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#111827]/50 p-6 shadow-2xl backdrop-blur-xl sm:p-10"
                 >
-                    <div className="grid gap-6">
-                        <div className="grid gap-2">
-                            <label className="text-sm font-bold text-[#E4E4DB]">
+                    <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-[90px]" />
+                    <div className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-purple-500/10 blur-[100px]" />
+
+                    <div className="relative grid gap-8">
+                        <div className="grid gap-3">
+                            <label className="text-sm font-semibold text-slate-300">
                                 Nombre del producto
                             </label>
-
                             <input
                                 type="text"
-                                placeholder="Ej: Camiseta premium"
+                                placeholder="Ej: Camiseta Premium"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="w-full rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 text-sm font-medium text-white outline-none transition duration-300 placeholder:text-[#A0AEC0] hover:border-[#2CAAFF]/50 focus:border-[#2CAAFF] focus:bg-white/15 focus:ring-4 focus:ring-[#2CAAFF]/15"
+                                className="w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-medium text-white outline-none transition-all duration-300 placeholder:text-slate-500 hover:border-cyan-500/50 hover:bg-white/10 focus:border-cyan-500 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/20"
                             />
                         </div>
 
-                        <div className="grid gap-2">
-                            <label className="text-sm font-bold text-[#E4E4DB]">
+                        <div className="grid gap-3">
+                            <label className="text-sm font-semibold text-slate-300">
                                 Descripción
                             </label>
-
                             <textarea
-                                placeholder="Describe brevemente el producto"
+                                placeholder="Describe las características principales..."
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
-                                rows={5}
-                                className="w-full resize-none rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 text-sm font-medium leading-6 text-white outline-none transition duration-300 placeholder:text-[#A0AEC0] hover:border-[#2CAAFF]/50 focus:border-[#2CAAFF] focus:bg-white/15 focus:ring-4 focus:ring-[#2CAAFF]/15"
+                                rows={4}
+                                className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-medium leading-relaxed text-white outline-none transition-all duration-300 placeholder:text-slate-500 hover:border-cyan-500/50 hover:bg-white/10 focus:border-cyan-500 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/20"
                             />
                         </div>
 
-                        <div className="grid gap-2">
-                            <label className="text-sm font-bold text-[#E4E4DB]">
-                                Precio
-                            </label>
-
-                            <input
-                                type="number"
-                                placeholder="Ej: 50000"
-                                value={price}
-                                onChange={(e) => setPrice(e.target.value)}
-                                className="w-full rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 text-sm font-medium text-white outline-none transition duration-300 placeholder:text-[#A0AEC0] hover:border-[#2CAAFF]/50 focus:border-[#2CAAFF] focus:bg-white/15 focus:ring-4 focus:ring-[#2CAAFF]/15 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                            />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <label className="text-sm font-bold text-[#E4E4DB]">
-                                Imagen del producto
-                            </label>
-
-                            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#2CAAFF]/40 bg-[#2CAAFF]/10 px-5 py-8 text-center transition duration-300 hover:border-[#2CAAFF]/70 hover:bg-[#2CAAFF]/15">
-                                <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl">
-                                    📷
-                                </span>
-
-                                <span className="text-sm font-bold text-white">
-                                    Selecciona una imagen
-                                </span>
-
-                                <span className="mt-1 text-xs text-[#A0AEC0]">
-                                    Formatos recomendados: JPG, PNG o WEBP
-                                </span>
-
+                        <div className="grid gap-8 lg:grid-cols-2">
+                            <div className="grid gap-3">
+                                <label className="text-sm font-semibold text-slate-300">
+                                    Precio (COP)
+                                </label>
                                 <input
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={handleImageChange}
-                                    className="hidden"
+                                    type="number"
+                                    placeholder="Ej: 50000"
+                                    value={price}
+                                    onChange={(e) => setPrice(e.target.value)}
+                                    className="w-full rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-medium text-white outline-none transition-all duration-300 placeholder:text-slate-500 hover:border-cyan-500/50 hover:bg-white/10 focus:border-cyan-500 focus:bg-white/10 focus:ring-4 focus:ring-cyan-500/20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                 />
-                            </label>
+                            </div>
 
-                            {image && (
-                                <p className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-medium text-[#BFEAFF]">
-                                    Imagen seleccionada: {image.name}
-                                </p>
-                            )}
+                            <div className="grid gap-3">
+                                <label className="text-sm font-semibold text-slate-300">
+                                    Imagen del producto
+                                </label>
+                                <label className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-cyan-500/30 bg-cyan-500/5 px-6 py-6 text-center transition-all duration-300 hover:border-cyan-500/60 hover:bg-cyan-500/10 hover:shadow-lg hover:shadow-cyan-500/10">
+                                    <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400 transition-transform duration-300 group-hover:scale-110 group-hover:bg-cyan-500/20">
+                                        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <path d="M17 8 12 3 7 8" />
+                                            <path d="M12 3v12" />
+                                        </svg>
+                                    </span>
+                                    <span className="text-sm font-semibold text-white">
+                                        {image ? "Cambiar imagen" : "Selecciona una imagen"}
+                                    </span>
+                                    <span className="mt-2 text-xs leading-5 text-slate-400">
+                                        JPG, PNG o WEBP
+                                    </span>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={handleImageChange}
+                                        className="hidden"
+                                    />
+                                </label>
+                            </div>
                         </div>
+
+                        {image && (
+                            <div className="flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-5 py-3.5 text-sm font-medium text-cyan-200">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-cyan-300">
+                                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                </span>
+                                <p className="truncate">
+                                    {image.name}
+                                </p>
+                            </div>
+                        )}
 
                         <button
                             type="submit"
-                            className="mt-2 inline-flex w-full items-center justify-center rounded-2xl border border-[#2CAAFF]/30 bg-gradient-to-r from-[#000087] via-[#5E3AE2] to-[#2CAAFF] px-6 py-3.5 text-sm font-black text-white shadow-[0_16px_40px_rgba(44,170,255,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_48px_rgba(44,170,255,0.32)] focus:outline-none focus:ring-4 focus:ring-[#2CAAFF]/25"
+                            className="mt-4 flex w-full items-center justify-center rounded-xl bg-white px-6 py-4 text-sm font-bold text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-cyan-500/25 focus:outline-none focus:ring-4 focus:ring-white/20"
                         >
-                            Crear producto
+                            Publicar Producto
                         </button>
                     </div>
                 </form>

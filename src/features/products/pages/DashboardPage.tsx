@@ -62,67 +62,107 @@ export function MyProductspage() {
 
     if (isLoading) {
         return (
-            <h1 className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[#07071A] px-6 text-center text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                cargando tus products...
-            </h1>
+            <main className="flex min-h-[calc(100vh-80px)] flex-col items-center justify-center bg-transparent px-5">
+                <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-3xl border border-white/5 bg-[#111827]/80 px-8 py-12 text-center shadow-2xl shadow-black/50 backdrop-blur-xl">
+                    <div className="relative flex h-16 w-16 items-center justify-center">
+                        <div className="absolute inset-0 animate-ping rounded-full bg-cyan-400/20" />
+                        <div className="h-12 w-12 animate-spin rounded-full border-4 border-cyan-500/20 border-t-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.4)]" />
+                    </div>
+
+                    <div>
+                        <p className="animate-pulse text-xl font-bold tracking-tight text-white">
+                            Cargando inventario
+                        </p>
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                            Estamos preparando tus productos registrados...
+                        </p>
+                    </div>
+                </div>
+            </main>
         );
     }
 
     return (
-        <main className="min-h-[calc(100vh-80px)] bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_top_right,_rgba(94,58,226,0.22),_transparent_35%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-8 text-[#111827] sm:px-8 lg:px-12">
-            <header className="mx-auto flex w-full max-w-7xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
-                        Productos
-                    </h1>
+        <main className="min-h-[calc(100vh-80px)] bg-transparent pb-16 selection:bg-cyan-500/30">
+            {/* CABECERA PREMIUM */}
+            <header className="relative w-full overflow-hidden border-b border-white/5 bg-transparent px-5 py-16 sm:px-8 lg:px-12">
+                <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-full max-w-4xl -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
+                <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-[120px]" />
+                <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }} />
 
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-[#A0AEC0] sm:text-base">
-                        Gestiona y visualiza los productos disponibles en tu tienda.
-                    </p>
-                </div>
-
-                <Link
-                    to="/create-product"
-                    className="inline-flex items-center justify-center rounded-full border border-[#2CAAFF]/30 bg-[#2CAAFF]/10 px-6 py-3 text-sm font-black text-[#BFEAFF] shadow-[0_12px_30px_rgba(44,170,255,0.14)] transition duration-300 hover:-translate-y-0.5 hover:border-[#2CAAFF]/50 hover:bg-[#2CAAFF]/20 hover:text-white hover:shadow-[0_14px_34px_rgba(44,170,255,0.20)] focus:outline-none focus:ring-4 focus:ring-[#2CAAFF]/20"
-                >
-                    + Crear producto
-                </Link>
-            </header>
-
-            {products.length === 0 ? (
-                <section className="grid min-h-[calc(100dvh-260px)] w-full place-items-center">
-                    <div className="w-full max-w-xl rounded-3xl border border-dashed border-[#2CAAFF]/40 bg-white/95 px-6 py-12 text-center shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:px-10">
-                        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#2CAAFF]/20 bg-[#2CAAFF]/10 text-3xl font-black text-[#000087] shadow-[0_14px_34px_rgba(44,170,255,0.16)]">
-                            +
+                <div className="relative mx-auto flex max-w-7xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-1.5 backdrop-blur-md">
+                            <span className="flex h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
+                            <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
+                                Panel Privado
+                            </span>
                         </div>
 
-                        <h2 className="text-2xl font-black tracking-tight text-[#111827] sm:text-3xl">
-                            No hay productos disponibles
+                        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+                            Mis Productos
+                        </h1>
+
+                        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+                            Gestiona y visualiza los productos disponibles en tu tienda personal.
+                        </p>
+                    </div>
+
+                    <Link
+                        to="/create-product"
+                        className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white text-slate-900 px-6 py-3.5 text-sm font-bold shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-cyan-500/25 focus:outline-none focus:ring-4 focus:ring-white/20"
+                    >
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-white text-xs transition-transform group-hover:rotate-90">
+                            +
+                        </span>
+                        Crear nuevo producto
+                    </Link>
+                </div>
+            </header>
+
+            <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12">
+                {products.length === 0 ? (
+                    /* ESTADO VACÍO */
+                    <section className="relative flex min-h-[45vh] w-full flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-white/5 bg-[#111827]/50 px-6 py-16 text-center shadow-2xl backdrop-blur-xl sm:px-10">
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent" />
+                        
+                        <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-inner">
+                            <svg className="h-10 w-10 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="m21 8-9-5-9 5 9 5 9-5Z" />
+                                <path d="m3 8 9 5 9-5" />
+                                <path d="M3 8v8l9 5 9-5V8" />
+                                <path d="M12 13v8" />
+                            </svg>
+                        </div>
+
+                        <h2 className="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            Tu vitrina está vacía
                         </h2>
 
-                        <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-[#4B5563] sm:text-base">
-                            Crea tu primer producto para empezar a construir tu vitrina.
+                        <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+                            Aún no tienes productos registrados. Crea tu primer artículo para empezar a mostrar tu inventario al mundo.
                         </p>
 
                         <Link
                             to="/create-product"
-                            className="mt-7 inline-flex items-center justify-center rounded-full border border-[#2CAAFF]/30 bg-gradient-to-r from-[#000087] via-[#5E3AE2] to-[#2CAAFF] px-7 py-3.5 text-sm font-black text-white shadow-[0_16px_40px_rgba(44,170,255,0.28)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_48px_rgba(44,170,255,0.36)] focus:outline-none focus:ring-4 focus:ring-[#2CAAFF]/25"
+                            className="relative mt-8 inline-flex items-center justify-center rounded-xl bg-white px-8 py-3.5 text-sm font-bold text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-cyan-500/25 focus:outline-none focus:ring-4 focus:ring-white/20"
                         >
                             Crear mi primer producto
                         </Link>
-                    </div>
-                </section>
-            ) : (
-                <section className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-                {products.map((product) => (
-                    <ProductCard
-                        key={product.id}
-                        product={product}
-                        onDelete={openDeleteModal}
-                    />
-                ))}
-            </section>
-            )}
+                    </section>
+                ) : (
+                    /* GRID DE PRODUCTOS */
+                    <section className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {products.map((product) => (
+                            <ProductCard
+                                key={product.id}
+                                product={product}
+                                onDelete={openDeleteModal}
+                            />
+                        ))}
+                    </section>
+                )}
+            </div>
 
             <DeleteProductModal
                 product={productToDelete}
