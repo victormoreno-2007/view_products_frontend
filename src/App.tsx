@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import LoginForm from './components/form/FormLogin';
 import ProtectedRoute from './components/route/ProtectedRoute';
 import CatalogPage from './features/catalog/pages/CatalogPage';
@@ -13,13 +13,29 @@ function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route path="/" element={<CatalogPage />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/catalog"
+          element={
+            <ProtectedRoute>
+              <CatalogPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/my-products" element={<Navigate to="/" replace />} />
         <Route path="/store/:userId" element={<UserStorePage />} />
 
         <Route 
           path="/login" 
           element={
-            <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+            <section className="flex flex-grow items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
               <LoginForm />
             </section>
           } 
@@ -28,7 +44,7 @@ function App() {
         <Route 
           path="/register" 
           element={
-            <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-[radial-gradient(circle_at_top_right,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_left,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+            <section className="flex flex-grow items-center justify-center bg-[radial-gradient(circle_at_top_right,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_left,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
               <FormRegister />
             </section>
           } 
@@ -43,14 +59,6 @@ function App() {
           }
         />
         
-        <Route
-          path="/my-products"
-          element={
-            <ProtectedRoute>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
       </Route>
     </Routes>
   );

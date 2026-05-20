@@ -61,3 +61,13 @@ export async function getPublicUserproducts(userId:string, page: number, size:nu
         
     }
 }
+
+export async function getProductById(id:string): Promise<Product> {
+    try {
+        const response = await apiProducts.get(`/products/${id}`)
+        return response.data;
+    } catch (error) {
+        console.log("error al obtener el producto", error);
+        throw error;
+    }
+}

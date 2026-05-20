@@ -3,9 +3,9 @@ import Navbar from "../components/navigation/Navbar";
 
 export function MainLayout() {
     return (
-        <div className="min-h-dvh overflow-x-hidden bg-transparent">
+        <div className="flex h-dvh flex-col overflow-hidden bg-transparent">
             <Navbar/>
-            <main className="min-h-[calc(100dvh-76px)] bg-transparent">
+            <main className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-transparent">
                 <Outlet/>
             </main>
         </div>

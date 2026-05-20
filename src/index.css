@@ -1,9 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  --color-app-base: #070b14;
+  --color-app-surface: #151f32;
+  --color-app-panel: #111827;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow-x: hidden;
+}
+
 body {
-  background-color: #070B14;
-  background-image: radial-gradient(circle at top, #151F32 0%, #070B14 100%);
+  background-color: var(--color-app-base);
+  background-image: radial-gradient(circle at top, var(--color-app-surface) 0%, var(--color-app-base) 100%);
   background-attachment: fixed;
   color: white;
-  min-height: 100vh;
+  overflow-y: hidden;
 }
