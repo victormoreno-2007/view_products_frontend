@@ -61,7 +61,7 @@ export function MyProductspage() {
 
     if (isLoading) {
         return (
-            <div className="flex flex-grow flex-col items-center justify-center bg-transparent px-5 py-12">
+            <div className="flex grow flex-col items-center justify-center bg-transparent px-5 py-12">
                 <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-3xl border border-white/5 bg-app-panel/80 px-8 py-12 text-center shadow-2xl shadow-cyan-500/5 backdrop-blur-xl">
                     <div className="relative flex h-16 w-16 items-center justify-center">
                         <div className="absolute inset-0 animate-ping rounded-full bg-cyan-400/20" />
@@ -82,7 +82,7 @@ export function MyProductspage() {
 
     if (hasError) {
         return (
-            <div className="flex flex-grow flex-col items-center justify-center bg-transparent px-5 py-12">
+            <div className="flex grow flex-col items-center justify-center bg-transparent px-5 py-12">
                 <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-red-500/20 bg-app-panel/60 px-8 py-12 text-center backdrop-blur-xl">
                     <p className="text-lg font-bold text-white">No se pudieron cargar tus productos</p>
                     <p className="text-sm text-slate-400">Revisa tu conexión e intenta de nuevo.</p>
@@ -136,7 +136,7 @@ export function MyProductspage() {
             <section className="flex min-h-0 flex-1 flex-col">
                 {!hasProducts ? (
                     <div className="relative flex flex-1 w-full flex-col items-center justify-center border-t border-white/5 bg-app-panel/50 px-6 py-12 text-center backdrop-blur-xl sm:px-10">
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent" />
+                        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-cyan-500/5 to-transparent" />
 
                         <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
                             <svg

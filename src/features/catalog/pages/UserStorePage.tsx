@@ -32,8 +32,8 @@ export function UserStorePage() {
 
     if (isLoading) {
         return (
-            <div className="flex flex-grow flex-col items-center justify-center bg-transparent px-5 py-12">
-                <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-3xl border border-white/5 bg-[#111827]/80 px-8 py-12 text-center shadow-2xl shadow-black/50 backdrop-blur-xl">
+            <div className="flex grow flex-col items-center justify-center bg-transparent px-5 py-12">
+                <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-3xl border border-white/5 bg-app-panel/80 px-8 py-12 text-center shadow-2xl shadow-black/50 backdrop-blur-xl">
                     <div className="relative flex h-16 w-16 items-center justify-center">
                         <div className="absolute inset-0 animate-ping rounded-full bg-cyan-400/20" />
                         <div className="h-12 w-12 animate-spin rounded-full border-4 border-cyan-500/20 border-t-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.4)]" />
@@ -53,7 +53,7 @@ export function UserStorePage() {
     }
 
     return (
-        <div className="flex-grow bg-transparent pb-16 selection:bg-purple-500/30">
+        <div className="grow bg-transparent pb-16 selection:bg-purple-500/30">
             
 
             <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12">

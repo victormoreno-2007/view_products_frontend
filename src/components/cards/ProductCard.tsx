@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Product } from "../../types/Products";
+import { Link } from "react-router-dom";
 
 interface ProductCardsProps {
     product: Product;
@@ -55,7 +56,7 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
                             🖼️
                         </div>
 
-                        <p className={`text-sm font-bold ${isDashboard ? "text-slate-300" : "text-[#111827]"}`}>
+                        <p className={`text-sm font-bold ${isDashboard ? "text-slate-300" : "text-app-panel"}`}>
                             Imagen no disponible
                         </p>
 
@@ -72,7 +73,7 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
                 <p className={descriptionClass}>{product.description}</p>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
+                    <span className="inline-flex rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
                         {formatPrice(product.price)}
                     </span>
 
@@ -85,6 +86,7 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
                             Eliminar
                         </button>
                     )}
+                    <Link to={`/producto/${product.id}`} >Ver producto</Link>
                 </div>
             </div>
         </article>

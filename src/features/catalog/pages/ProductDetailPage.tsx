@@ -33,5 +33,35 @@ export function ProductDetailPage() {
         fetchProduct();
     },[id]);
 
+    if (isLoading) {
+        return <div className="flex h-screen">
+            <p>Cargando producto...</p>
+        </div>
+    }
+
+    if(error) {
+        return <div className="flex h-screen">
+            <p>Producto no encontrado</p>
+        </div>
+    }
+
+    if (!product) {
+        return <div>
+            No se pudo cargar la informacion del producto.
+        </div>
+    }
+
+    return ( 
+        <div className="flex h-screen">
+            <h1>{product.name}</h1>
+            <img src={product.imagePath} alt={product.name} />
+            <p>{product.description}</p>
+            <p>{product.price}</p>
+            <button onClick={() => setQuantity(quantity + 1)}>Sumar</button>
+            <button onClick={() => setQuantity(Math.max(1, quantity - 1))}>Restar</button>
+            <button>Agregar al carrito</button>
+        </div> 
+    )
     
+
 }

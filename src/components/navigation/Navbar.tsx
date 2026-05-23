@@ -34,13 +34,13 @@ export function Navbar() {
     }, []);
 
     return (
-        <nav className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-app-surface/50 px-5 py-3 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
+        <nav className="sticky top-0 z-50 w-full border-b border-white/6 bg-app-surface/50 px-5 py-3 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
             <div className="flex w-full items-center justify-between gap-4">
                 <Link
                     to="/"
                     className="group flex items-center gap-2.5"
                 >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 text-sm font-black text-white shadow-lg shadow-cyan-500/20 transition group-hover:scale-105">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-cyan-400 to-purple-600 text-sm font-black text-white shadow-lg shadow-cyan-500/20 transition group-hover:scale-105">
                         MP
                     </span>
                     <span className="text-lg font-extrabold tracking-tight text-white transition group-hover:text-cyan-300">
@@ -51,7 +51,7 @@ export function Navbar() {
                 <div className="flex items-center gap-2 sm:gap-3">
                     <Link
                         to="/catalog"
-                        className="hidden rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-white sm:inline-flex"
+                        className="hidden rounded-lg border border-white/10 bg-white/4 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-white sm:inline-flex"
                     >
                         Catálogo
                     </Link>
@@ -88,7 +88,7 @@ export function Navbar() {
                                 <button
                                     type="button"
                                     onClick={() => setIsMenuOpen((open) => !open)}
-                                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-cyan-400/40 bg-gradient-to-br from-cyan-500/30 to-purple-600/40 text-sm font-bold text-white shadow-md shadow-cyan-500/20 transition hover:border-cyan-300/60 hover:shadow-cyan-500/30"
+                                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-cyan-400/40 bg-linear-to-br from-cyan-500/30 to-purple-600/40 text-sm font-bold text-white shadow-md shadow-cyan-500/20 transition hover:border-cyan-300/60 hover:shadow-cyan-500/30"
                                     aria-expanded={isMenuOpen}
                                     aria-haspopup="menu"
                                 >

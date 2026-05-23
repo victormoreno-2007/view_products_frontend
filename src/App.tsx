@@ -7,6 +7,7 @@ import { MainLayout } from './layouts/MainLayout';
 import DashboardPage from './features/products/pages/DashboardPage';
 import { CreateProductFormStructure } from './features/products/pages/CreateProductPage';
 import FormRegister from './components/form/FormRegister';
+import { ProductDetailPage } from './features/catalog/pages/ProductDetailPage';
 
 
 function App() {
@@ -18,6 +19,14 @@ function App() {
           element={
             <ProtectedRoute>
               <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/producto/:id"
+          element={
+            <ProtectedRoute>
+              <ProductDetailPage />
             </ProtectedRoute>
           }
         />
@@ -35,16 +44,18 @@ function App() {
         <Route 
           path="/login" 
           element={
-            <section className="flex flex-grow items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+            <section className="flex grow items-center justify-center bg-[radial-gradient(circle_at_top_left,rgba(44,170,255,0.18),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(94,58,226,0.24),transparent_36%),linear-gradient(180deg,#07071A_0%,#0B1029_100%)] px-5 py-10">
               <LoginForm />
             </section>
           } 
         />
 
+        
+
         <Route 
           path="/register" 
           element={
-            <section className="flex flex-grow items-center justify-center bg-[radial-gradient(circle_at_top_right,_rgba(44,170,255,0.18),_transparent_32%),radial-gradient(circle_at_bottom_left,_rgba(94,58,226,0.24),_transparent_36%),linear-gradient(180deg,_#07071A_0%,_#0B1029_100%)] px-5 py-10">
+            <section className="flex grow items-center justify-center bg-[radial-gradient(circle_at_top_right,rgba(44,170,255,0.18),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(94,58,226,0.24),transparent_36%),linear-gradient(180deg,#07071A_0%,#0B1029_100%)] px-5 py-10">
               <FormRegister />
             </section>
           } 
