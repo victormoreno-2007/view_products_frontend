@@ -22,19 +22,19 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
 
     const articleClass = isDashboard
         ? "group flex h-full min-h-[400px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-app-panel/60 shadow-xl shadow-black/20 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-cyan-500/10"
-        : "group flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#2CAAFF]/50 hover:shadow-[0_24px_70px_rgba(44,170,255,0.22)]";
+        : "group flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-app-panel/60 shadow-xl shadow-black/20 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#2CAAFF]/50 hover:shadow-[#2CAAFF]/10";
 
     const imageWrapperClass = isDashboard
-        ? "relative h-52 w-full overflow-hidden bg-app-surface/80"
-        : "relative h-56 w-full overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200";
+        ? "relative h-52 w-full overflow-hidden bg-transparent"
+        : "relative h-56 w-full overflow-hidden bg-transparent";
 
     const titleClass = isDashboard
         ? "mb-3 line-clamp-2 text-xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-300"
-        : "mb-3 line-clamp-2 text-xl font-extrabold tracking-tight text-[#111827] transition-colors duration-300 group-hover:text-[#000087]";
+        : "mb-3 line-clamp-2 text-xl font-extrabold tracking-tight text-white transition-colors duration-300 group-hover:text-[#2CAAFF]";
 
     const descriptionClass = isDashboard
         ? "mb-6 line-clamp-3 text-sm leading-6 text-slate-400"
-        : "mb-6 line-clamp-3 text-sm leading-6 text-[#4B5563]";
+        : "mb-6 line-clamp-3 text-sm leading-6 text-slate-400";
 
     const deleteButtonClass = isDashboard
         ? "inline-flex items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-bold text-red-400 transition duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/20 hover:text-white hover:shadow-lg hover:shadow-red-500/20"
@@ -48,19 +48,19 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
                         src={product.imagePath}
                         alt={product.name}
                         onError={() => setImageError(true)}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-contain object-center transition duration-500 group-hover:scale-105"
                     />
                 ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
-                        <div className={`mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${isDashboard ? "border border-white/10 bg-white/5" : "bg-[#2CAAFF]/10"}`}>
+                        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl border border-white/10 bg-white/5">
                             🖼️
                         </div>
 
-                        <p className={`text-sm font-bold ${isDashboard ? "text-slate-300" : "text-app-panel"}`}>
+                        <p className="text-sm font-bold text-slate-300">
                             Imagen no disponible
                         </p>
 
-                        <p className={`mt-1 text-xs ${isDashboard ? "text-slate-500" : "text-[#4B5563]"}`}>
+                        <p className="mt-1 text-xs text-slate-500">
                             Sin imagen cargada
                         </p>
                     </div>
@@ -72,21 +72,31 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
 
                 <p className={descriptionClass}>{product.description}</p>
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <span className="inline-flex rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
+                <div className="mt-auto flex items-center justify-between gap-3">
+                    <span className="inline-flex shrink-0 rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
                         {formatPrice(product.price)}
                     </span>
 
-                    {onDelete && (
-                        <button
-                            type="button"
-                            onClick={() => onDelete(product)}
-                            className={deleteButtonClass}
+                    <div className="flex items-center gap-2">
+                        {onDelete && (
+                            <button
+                                type="button"
+                                onClick={() => onDelete(product)}
+                                className={deleteButtonClass}
+                            >
+                                Eliminar
+                            </button>
+                        )}
+                        <Link
+                            to={`/producto/${product.id}`}
+                            className={isDashboard
+                                ? "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-bold text-cyan-300 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:bg-cyan-500/20 hover:text-white hover:shadow-lg hover:shadow-cyan-500/20"
+                                : "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full border border-[#2CAAFF]/30 bg-[#2CAAFF]/10 px-4 py-2 text-sm font-bold text-[#2CAAFF] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2CAAFF] hover:text-white hover:shadow-[0_14px_34px_rgba(44,170,255,0.22)]"
+                            }
                         >
-                            Eliminar
-                        </button>
-                    )}
-                    <Link to={`/producto/${product.id}`} >Ver producto</Link>
+                            Ver producto
+                        </Link>
+                    </div>
                 </div>
             </div>
         </article>

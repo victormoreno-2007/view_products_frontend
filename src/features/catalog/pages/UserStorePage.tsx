@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { getPublicUserproducts } from "../services/CatalogService";
 import { ProductCard } from "../../../components/cards/ProductCard";
 import type { Product } from "../../../types/Products";
+import { useStoreView } from "../../../hooks/useStoreView";
 
 export function UserStorePage() {
     const { userId } = useParams<{ userId: string }>();
+    const navigate = useNavigate();
+    const { isOwnStore, isCustomerStoreView } = useStoreView();
 
     const [products, setProducts] = useState<Product[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -33,57 +36,46 @@ export function UserStorePage() {
     if (isLoading) {
         return (
             <div className="flex grow flex-col items-center justify-center bg-transparent px-5 py-12">
-                <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-3xl border border-white/5 bg-app-panel/80 px-8 py-12 text-center shadow-2xl shadow-black/50 backdrop-blur-xl">
-                    <div className="relative flex h-16 w-16 items-center justify-center">
-                        <div className="absolute inset-0 animate-ping rounded-full bg-cyan-400/20" />
-                        <div className="h-12 w-12 animate-spin rounded-full border-4 border-cyan-500/20 border-t-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.4)]" />
-                    </div>
-
-                    <div>
-                        <p className="animate-pulse text-xl font-bold tracking-tight text-white">
-                            Cargando vitrina
-                        </p>
-                        <p className="mt-2 text-sm leading-6 text-slate-400">
-                            Estamos consultando los productos de este vendedor...
-                        </p>
-                    </div>
-                </div>
+                <div className="h-10 w-10 animate-spin rounded-full border-4 border-cyan-500/20 border-t-cyan-400" />
             </div>
         );
     }
 
     return (
-        <div className="grow bg-transparent pb-16 selection:bg-purple-500/30">
-            
+        <div className="flex min-h-0 flex-1 flex-col bg-transparent selection:bg-purple-500/30">
+            {isOwnStore && (
+                <header className="shrink-0 border-b border-white/5 px-5 py-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate("/")}
+                        className="inline-flex items-center gap-2 border-0 bg-transparent text-sm font-medium text-slate-400 transition hover:text-cyan-300 cursor-pointer"
+                    >
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Volver al panel
+                    </button>
+                </header>
+            )}
 
-            <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-12">
+            {isCustomerStoreView && (
+                <header className="shrink-0 border-b border-white/5 px-5 py-8">
+                    <h1 className="text-3xl font-extrabold text-white sm:text-4xl">Productos disponibles</h1>
+                </header>
+            )}
+
+            <section className="w-full px-5 py-8 sm:px-8">
                 {products.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
-                        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-                            <svg className="h-8 w-8 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="m21 8-9-5-9 5 9 5 9-5Z" />
-                                <path d="m3 8 9 5 9-5" />
-                                <path d="M3 8v8l9 5 9-5V8" />
-                            </svg>
-                        </div>
-
-                        <h2 className="text-xl font-bold text-white sm:text-2xl">
-                            Este vendedor aún no tiene productos
-                        </h2>
-
-                        <p className="mt-2 max-w-sm text-sm text-slate-400">
-                            Cuando publique artículos, aparecerán aquí.
-                        </p>
+                    <div className="flex flex-col items-center justify-center py-20 text-center">
+                        <h2 className="text-xl font-bold text-white">No hay productos disponibles</h2>
+                        <p className="mt-2 text-sm text-slate-400">Vuelve más tarde para ver novedades.</p>
                     </div>
                 ) : (
-                    <section className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {products.map((currentproducto) => (
-                            <ProductCard
-                                key={currentproducto.id}
-                                product={currentproducto}
-                            />
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {products.map((product) => (
+                            <ProductCard key={product.id} product={product} />
                         ))}
-                    </section>
+                    </div>
                 )}
             </section>
         </div>

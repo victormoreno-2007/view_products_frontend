@@ -16,11 +16,21 @@ apiProducts.interceptors.request.use((config) => {
     }
     return config;
 }, (error) => {
-    if (error.response && error.response.status === 401) {
-        localStorage.removeItem("mi_llave_secreta");
-        window.location.href = "/login";
-    }
     return Promise.reject(error);
-} )
+});
+
+apiProducts.interceptors.response.use(
+    (response) => {
+        return response;
+    },
+    (error) => {
+        if (error.response && error.response.status === 401) {
+            localStorage.removeItem("mi_llave_secreta");
+            localStorage.removeItem("auth-storage");
+            window.location.href = "/login";
+        }
+        return Promise.reject(error);
+    }
+);
 
 export default apiProducts;
