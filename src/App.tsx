@@ -6,6 +6,7 @@ import UserStorePage from './features/catalog/pages/UserStorePage';
 import { MainLayout } from './layouts/MainLayout';
 import DashboardPage from './features/products/pages/DashboardPage';
 import { CreateProductFormStructure } from './features/products/pages/CreateProductPage';
+import Editproduct from './features/products/pages/Editproductpage';
 import FormRegister from './components/form/FormRegister';
 import { ProductDetailPage } from './features/catalog/pages/ProductDetailPage';
 
@@ -69,7 +70,15 @@ function App() {
             </ProtectedRoute>
           }
         />
-        
+        <Route
+          path="/edit-product/:id"
+          element={
+            <ProtectedRoute>
+              <Editproduct />
+            </ProtectedRoute>
+          }
+        />
+
       </Route>
     </Routes>
   );

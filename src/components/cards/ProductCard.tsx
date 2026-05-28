@@ -36,9 +36,8 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
         ? "mb-6 line-clamp-3 text-sm leading-6 text-slate-400"
         : "mb-6 line-clamp-3 text-sm leading-6 text-slate-400";
 
-    const deleteButtonClass = isDashboard
-        ? "inline-flex items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-bold text-red-400 transition duration-300 hover:-translate-y-0.5 hover:border-red-500/50 hover:bg-red-500/20 hover:text-white hover:shadow-lg hover:shadow-red-500/20"
-        : "inline-flex items-center justify-center rounded-full border border-red-400/30 bg-red-500/10 px-4 py-2 text-sm font-bold text-red-600 transition duration-300 hover:-translate-y-0.5 hover:bg-red-500 hover:text-white hover:shadow-[0_14px_34px_rgba(239,68,68,0.22)]";
+    const actionBtnBase =
+        "inline-flex w-full items-center justify-center rounded-xl px-3 py-2.5 text-xs font-bold transition duration-300 hover:-translate-y-0.5 sm:text-sm";
 
     return (
         <article className={articleClass}>
@@ -72,31 +71,45 @@ export function ProductCard({ product, onDelete, variant = "catalog" }: ProductC
 
                 <p className={descriptionClass}>{product.description}</p>
 
-                <div className="mt-auto flex items-center justify-between gap-3">
-                    <span className="inline-flex shrink-0 rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
+                <div className="mt-auto flex flex-col gap-4">
+                    <span className="inline-flex w-fit rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">
                         {formatPrice(product.price)}
                     </span>
 
-                    <div className="flex items-center gap-2">
-                        {onDelete && (
-                            <button
-                                type="button"
-                                onClick={() => onDelete(product)}
-                                className={deleteButtonClass}
+                    {isDashboard ? (
+                        <div className="flex flex-col gap-2">
+                            <Link
+                                to={`/producto/${product.id}`}
+                                className={`${actionBtnBase} border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:border-cyan-500/50 hover:bg-cyan-500/20 hover:text-white hover:shadow-lg hover:shadow-cyan-500/20`}
                             >
-                                Eliminar
-                            </button>
-                        )}
+                                Ver producto
+                            </Link>
+                            <div className="grid grid-cols-2 gap-2">
+                                <Link
+                                    to={`/edit-product/${product.id}`}
+                                    className={`${actionBtnBase} border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:border-purple-500/50 hover:bg-purple-500/20 hover:text-white hover:shadow-lg hover:shadow-purple-500/20`}
+                                >
+                                    Editar
+                                </Link>
+                                {onDelete && (
+                                    <button
+                                        type="button"
+                                        onClick={() => onDelete(product)}
+                                        className={`${actionBtnBase} border border-red-500/30 bg-red-500/10 text-red-400 hover:border-red-500/50 hover:bg-red-500/20 hover:text-white hover:shadow-lg hover:shadow-red-500/20`}
+                                    >
+                                        Eliminar
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    ) : (
                         <Link
                             to={`/producto/${product.id}`}
-                            className={isDashboard
-                                ? "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-bold text-cyan-300 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:bg-cyan-500/20 hover:text-white hover:shadow-lg hover:shadow-cyan-500/20"
-                                : "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full border border-[#2CAAFF]/30 bg-[#2CAAFF]/10 px-4 py-2 text-sm font-bold text-[#2CAAFF] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2CAAFF] hover:text-white hover:shadow-[0_14px_34px_rgba(44,170,255,0.22)]"
-                            }
+                            className={`${actionBtnBase} border border-[#2CAAFF]/30 bg-[#2CAAFF]/10 text-[#2CAAFF] hover:bg-[#2CAAFF] hover:text-white hover:shadow-[0_14px_34px_rgba(44,170,255,0.22)]`}
                         >
                             Ver producto
                         </Link>
-                    </div>
+                    )}
                 </div>
             </div>
         </article>
